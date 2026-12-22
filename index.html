@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanishk Dutt Sharma</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineer who builds agentic systems with LangGraph, LangChain, RAG and FastAPI. Shows featured invoice extraction, multi-agent, RAG and text-to-SQL projects with stacks and GitHub links, work experience, skills, education and contact. Black and white layout with a mint green field and a drawn agent graph, like a developer portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a9a9a9);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--field:light-dark(#b8f5d0,#0b0b0b);--fink:light-dark(#0b0b0b,#b8f5d0);--card:light-dark(#f6f6f6,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mut);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88vh,760px)}
+.hero .l{padding:clamp(32px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero .r{background:var(--field);color:var(--fink);display:flex;align-items:center;justify-content:center;padding:24px;border-left:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:34em;margin:0;color:var(--mut)}
+.hero p strong{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible,.card a:focus-visible{outline:3px solid #2bbf72;outline-offset:3px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.graph{width:100%;max-width:560px;height:auto}
+.graph text{font:600 13px Inter,sans-serif;fill:currentColor}
+.graph .sm{font-weight:400;font-size:11.5px;opacity:.75}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.facts div{padding:26px max(2vw,16px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:700 clamp(30px,3.6vw,46px)/1 "Space Grotesk"}
+.facts span{color:var(--mut);font-size:14px}
+h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:10px}
+.lede{color:var(--mut);max-width:44em;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card.f{background:var(--mint);color:#0b0b0b}
+.card.f p,.card.f li{color:inherit}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--mut)}
+.card ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.card li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links a{padding:6px 0}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;border-top:1px solid var(--line);padding-top:28px}
+.exp h3{font-size:26px}
+.exp .when{color:var(--mut);margin-top:6px}
+.exp ul{margin:0;padding-left:20px}
+.exp li{margin:6px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.skills h3{font-size:19px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);padding:7px 12px;border-radius:10px;font-size:14.5px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0;border-top:1px solid var(--line)}
+.more a{display:block;text-decoration:none;padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.more b{display:block}
+.more span{color:var(--mut);font-size:14.5px}
+.edu{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:24px}
+.edu h3{font-size:24px}
+.contact{background:var(--field);color:var(--fink)}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{max-width:40em}
+.contact .btn{border-color:var(--fink)}
+.contact .btn.p{background:var(--fink);color:var(--field)}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .r{border-left:0;border-top:1px solid var(--line)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.exp{grid-template-columns:minmax(0,1fr);gap:16px}nav .hide{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Kanishk Dutt Sharma</b><a href="#projects">Projects</a><a href="#experience" class="hide">Experience</a><a href="#skills" class="hide">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+  <div class="l">
+    <h1>AI engineer building agents that work in production.</h1>
+    <p>I build <strong>multi-agent systems with LangGraph</strong>, RAG pipelines, multimodal document extraction and text-to-SQL agents, and ship them behind <strong>FastAPI</strong> backends. Currently a Software Developer at Reva Consultants, adding LLM features to enterprise systems.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See projects</a>
+      <a class="btn" href="resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/codewbat">GitHub</a>
+    </div>
+    <div class="meta"><span>Jaipur, India</span><span>ishusharma7861@gmail.com</span><span>Open to AI / GenAI developer roles</span></div>
+  </div>
+  <div class="r" aria-label="Diagram of a multi-agent system: a router agent sends requests to a SQL agent, a RAG agent and a tools agent, which share memory and guardrails">
+    <svg class="graph" viewBox="0 0 560 520" role="img">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M280 96V150" marker-end="url(#ar)"/>
+        <path d="M240 214C170 240 120 262 104 300" marker-end="url(#ar)"/>
+        <path d="M280 220V298" marker-end="url(#ar)"/>
+        <path d="M320 214C390 240 440 262 456 300" marker-end="url(#ar)"/>
+        <path d="M104 364C130 420 210 438 238 440" marker-end="url(#ar)"/>
+        <path d="M280 364V412" marker-end="url(#ar)"/>
+        <path d="M456 364C430 420 350 438 322 440" marker-end="url(#ar)"/>
+        <path d="M40 470C20 300 60 180 200 186" stroke-dasharray="5 6" marker-end="url(#ar)"/>
+      </g>
+      <rect x="200" y="40" width="160" height="56" rx="28" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+      <text x="280" y="66" text-anchor="middle">User request</text>
+      <text x="280" y="83" text-anchor="middle" class="sm">chat · API · WhatsApp</text>
+      <rect x="200" y="152" width="160" height="68" rx="14" fill="currentColor"/>
+      <text x="280" y="183" text-anchor="middle" style="fill:var(--field)">Router agent</text>
+      <text x="280" y="201" text-anchor="middle" class="sm" style="fill:var(--field);opacity:.85">intent · handoff</text>
+      <g fill="var(--bg)" stroke="currentColor" stroke-width="2">
+        <rect x="34" y="300" width="140" height="64" rx="14"/>
+        <rect x="210" y="300" width="140" height="64" rx="14"/>
+        <rect x="386" y="300" width="140" height="64" rx="14"/>
+      </g>
+      <text x="104" y="328" text-anchor="middle">SQL agent</text><text x="104" y="346" text-anchor="middle" class="sm">guarded text-to-SQL</text>
+      <text x="280" y="328" text-anchor="middle">RAG agent</text><text x="280" y="346" text-anchor="middle" class="sm">ChromaDB retrieval</text>
+      <text x="456" y="328" text-anchor="middle">Tools agent</text><text x="456" y="346" text-anchor="middle" class="sm">APIs · actions</text>
+      <rect x="160" y="412" width="240" height="58" rx="14" fill="var(--bg)" stroke="currentColor" stroke-width="2" stroke-dasharray="0"/>
+      <text x="280" y="438" text-anchor="middle">State + memory</text>
+      <text x="280" y="456" text-anchor="middle" class="sm">checkpointer · reflection</text>
+      <text x="22" y="500" class="sm">next turn</text>
+    </svg>
+  </div>
+</header>
+
+<section class="facts" aria-label="At a glance">
+  <div><b>10+</b><span>AI projects on GitHub</span></div>
+  <div><b>3</b><span>enterprise backends shipped at work</span></div>
+  <div><b>LangGraph</b><span>main agent framework</span></div>
+  <div><b>8.3</b><span>CGPA, B.Tech CSE (AI)</span></div>
+</section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Featured projects</h2>
+  <p class="lede">Agentic systems I designed and built end to end: graph orchestration, tool calling, retrieval, guardrails and the APIs around them.</p>
+  <div class="grid" id="proj"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="exp">
+    <div><h3>Software Developer</h3><div class="when">Reva Consultants LLP, Jaipur<br>Dec 2025 – present</div></div>
+    <ul>
+      <li>Built backend architecture for <b>3 enterprise systems</b> using Clean Architecture and multi-module design.</li>
+      <li>Field operations system: task assignment, geotagged check-in validation and offline-first sync for <b>50+ field users</b>.</li>
+      <li>Loan origination workflow: multi-step client onboarding, caching and fast pagination.</li>
+      <li>Added <b>LLM features</b> for automated document validation, text processing and data extraction.</li>
+      <li>Designed secure REST APIs with async state handling and push notifications.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">What I reach for when building an AI product.</p>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>More on GitHub</h2>
+  <p class="lede">Smaller builds, learning repos and earlier work.</p>
+  <div class="more" id="more"></div>
+  <div class="edu" style="margin-top:48px">
+    <div><h3>B.Tech, Computer Science Engineering (AI)</h3><div style="color:var(--mut)">Swami Keshvanand Institute of Technology, Jaipur · 2021 – 2025</div></div>
+    <b style="font:700 28px 'Space Grotesk'">CGPA 8.3 / 10</b>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something with agents.</h2>
+  <p>I'm looking for AI developer, GenAI engineer and LLM application roles. Email is the fastest way to reach me.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:ishusharma7861@gmail.com">ishusharma7861@gmail.com</a>
+    <a class="btn" href="https://github.com/codewbat">github.com/codewbat</a>
+  </div>
+</div></section>
+
+<footer>© 2026 Kanishk Dutt Sharma · Built by hand, no framework.</footer>
+
+<script>
+{
+const P=[
+ {t:"InvoiceAI: multimodal invoice extraction",r:"invoice-ai",f:1,
+  d:"Snap a photo or drop a PDF of an invoice; a LangGraph agent returns validated, structured data, and anything doubtful goes to a human review queue.",
+  b:["Gemini vision structured output with per-field confidence and retries","9 deterministic checks: line, subtotal and GST math, GSTIN format, dates","Review queue: edit fields, re-validate, approve; export everything to Excel","Eval harness on 20 generated invoices with ground truth; Android + Web app from one Kotlin codebase"],
+  s:["LangGraph","Gemini Vision","FastAPI","Kotlin Multiplatform","openpyxl"]},
+ {t:"Multi-Agent Customer Support Orchestrator",r:"Multi-Agent-Customer-Support-Orchestrator",
+  d:"Decentralized support system where Triage, Refund and Technical agents hand conversations to each other with full context.",
+  b:["Dynamic agent-to-agent handoffs with LangGraph's Command API","Custom tools for refund processing and error diagnostics","In-memory checkpointing keeps state across turns","Packaged as a library with tests and a Makefile"],
+  s:["LangGraph","GPT-4o","Python","PyTest"]},
+ {t:"AI-first CRM for healthcare reps",r:"HCP-Database-Agent",
+  d:"Reps log doctor visits by chatting; a LangGraph agent turns notes into structured CRM records.",
+  b:["5 agent tools: log, edit, search, dashboard summary, follow-up generator","Entity extraction validated against a RAG product catalogue","Pydantic output parsing for reliable structured reports","LLM fallback, React + Redux UI synced live with the agent"],
+  s:["LangGraph","Groq","FastAPI","React","Redux","RAG"]},
+ {t:"Restaurant CRM agent with text-to-SQL",r:"Restaurant-chatbot-",
+  d:"Guest and staff assistant that answers questions over menus, orders, inventory and staff data in plain English.",
+  b:["Text-to-SQL with schema pruning and a read-only SQL guardrail","Query rewriter, result validator and RAG over restaurant policies","Order intent with typo tolerance and stock checks","Human-in-the-loop and edge-case test suites, WhatsApp cart"],
+  s:["LangGraph","LangChain","Groq","SQLite","RAG"]},
+ {t:"Agentic AI travel planner",r:"travel-agent-",demo:"https://czfze5bhrmcbun5ckofe9z.streamlit.app/",
+  d:"Turns \"3-day family trip under ₹5 lakh\" into a day-wise itinerary using live data.",
+  b:["Specialist steps for weather, budget, hotels and activities","RAG over per-city ChromaDB stores to cut hallucinations","Live APIs: OpenWeatherMap, Google Places, RapidAPI, Numbeo","LangSmith tracing; Streamlit UI and FastAPI backend"],
+  s:["LangChain","Groq","ChromaDB","Streamlit","FastAPI"]},
+ {t:"Zomato AI data platform",r:"zomato-ai-data-engineering",
+  d:"Batch pipeline from raw CSVs to AI analytics over 10M orders and 300K reviews.",
+  b:["S3 → Snowflake → dbt medallion layers, orchestrated by an Airflow DAG","LLM enrichment turns free-text reviews into sentiment and topic columns","RAG chat over reviews and text-to-SQL on the warehouse","Streamlit dashboards on top"],
+  s:["OpenAI","Snowflake","dbt","Airflow","AWS S3"]},
+ {t:"Autonomous agent with self-reflection",r:"Autonomous-Agents",
+  d:"Takes a request, plans, executes, checks its own work and delivers a Word document.",
+  b:["Plan → execute → reflect → generate loop in LangGraph","Reflection node scores quality, finds gaps, suggests fixes","RAG service for grounding; FastAPI endpoint + Streamlit UI"],
+  s:["LangGraph","Gemini","FastAPI","python-docx"]}
+];
+const g="https://github.com/codewbat/";
+document.getElementById('proj').innerHTML=P.map(p=>`<article class="card${p.f?' f':''}">
+ <h3>${p.t}</h3><p>${p.d}</p><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>
+ <div class="links"><a href="${g+p.r}">Code →</a>${p.demo?`<a href="${p.demo}">Live demo →</a>`:''}</div></article>`).join('');
+
+const S=[["Agents & LLMs",["LangGraph","LangChain","Tool calling","Multi-agent handoffs","OpenAI API","Claude API","Groq / Llama","Gemini","Prompt engineering"]],
+ ["RAG & data",["RAG pipelines","ChromaDB","Pinecone","HuggingFace embeddings","Text-to-SQL","PostgreSQL","SQLAlchemy","Snowflake","dbt","Pandas"]],
+ ["Backend & ops",["Python","FastAPI","REST APIs","Pydantic","Docker","Airflow","AWS (S3, EC2)","Git & GitHub Actions","PyTest","Streamlit"]],
+ ["Apps",["Kotlin","Jetpack Compose","Compose Multiplatform","Android","Web (Wasm)","Ktor client","MVVM"]]];
+document.getElementById('sk').innerHTML=S.map(([h,a])=>`<div><h3>${h}</h3><div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const M=[["YouTube RAG chatbot","youtube-rag-chatbot","Ask questions about any video's transcript"],
+ ["Student DB RAG chatbot","SQL-STUDENT-DATABASE-CHATBOX-","Natural-language queries over PostgreSQL"],
+ ["Restaurant menu agent","Restaurant-Agent","Menu, QR and document agent on FastAPI"],
+ ["LangChain tool kit","tool-kit","BaseTool, StructuredTool and tool binding"],
+ ["Student management API","fastapi-student-management","FastAPI + PostgreSQL, clean architecture"],
+ ["3D hall + TRELLIS text-to-3D","3D-interior-desgin","Three.js scene and GPU text-to-3D runner"],
+ ["Clash of Clans widget","Clash-of-Clans-Widget","Android home-screen widget in Kotlin"],
+ ["Trip planner app","TripPlanner","Android travel app in Kotlin"]];
+document.getElementById('more').innerHTML=M.map(([t,r,d])=>`<a href="${g+r}"><b>${t} →</b><span>${d}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
