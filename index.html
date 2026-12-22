@@ -190,7 +190,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 const P=[
  {t:"InvoiceAI: multimodal invoice extraction",r:"invoice-ai",f:1,
   d:"Snap a photo or drop a PDF of an invoice; a LangGraph agent returns validated, structured data, and anything doubtful goes to a human review queue.",
-  b:["Gemini vision structured output with per-field confidence and retries","9 deterministic checks: line, subtotal and GST math, GSTIN format, dates","Review queue: edit fields, re-validate, approve; export everything to Excel","Eval harness on 20 generated invoices with ground truth; Android + Web app from one Kotlin codebase"],
+  b:["Gemini vision structured output with per-field confidence and retries","9 deterministic checks: line, subtotal and GST math, GSTIN format, dates","Review queue: edit fields, re-validate, approve; export everything to Excel","Evals on 20 synthetic ground-truth invoices: 100% field accuracy and review routing with Gemini 3.5 Flash-Lite, p50 3.8 s","Android + Web app from one Kotlin codebase; 383 backend tests"],
   s:["LangGraph","Gemini Vision","FastAPI","Kotlin Multiplatform","openpyxl"]},
  {t:"Multi-Agent Customer Support Orchestrator",r:"Multi-Agent-Customer-Support-Orchestrator",
   d:"Decentralized support system where Triage, Refund and Technical agents hand conversations to each other with full context.",
